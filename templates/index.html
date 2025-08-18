@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block title %}ExploreDAO - Discover the World, Collect NFTs{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-gradient {
+        background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    }
+    
+    .neon-glow {
+        text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+    }
+    
+    .neon-border {
+        border: 2px solid #00ffff;
+        box-shadow: 0 0 10px #00ffff, inset 0 0 10px rgba(0, 255, 255, 0.1);
+    }
+    
+    .card-hover {
+        transition: all 0.3s ease;
+        transform-style: preserve-3d;
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-10px) rotateX(5deg);
+        box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+    }
+    
+    .floating-animation {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes pulse-glow {
+        from { box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+        to { box-shadow: 0 0 30px rgba(0, 255, 255, 0.8); }
+    }
+    
+    .gradient-text {
+        background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradient-shift 3s ease infinite;
+    }
+    
+    @keyframes gradient-shift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    
+    .stats-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        border-radius: 20px;
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-gradient min-h-screen flex items-center justify-center relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-20 left-20 w-32 h-32 bg-cyan-500 rounded-full opacity-20 floating-animation"></div>
+        <div class="absolute top-40 right-32 w-24 h-24 bg-purple-500 rounded-full opacity-20 floating-animation" style="animation-delay: -2s;"></div>
+        <div class="absolute bottom-32 left-32 w-20 h-20 bg-pink-500 rounded-full opacity-20 floating-animation" style="animation-delay: -4s;"></div>
+    </div>
+    
+    <div class="text-center z-10 px-4">
+        <h1 class="text-6xl md:text-8xl font-bold mb-6">
+            <span class="gradient-text">ExploreDAO</span>
+        </h1>
+        <p class="text-2xl md:text-3xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
+            Discover the world around you and collect unique 
+            <span class="text-cyan-400 font-semibold">location-based NFTs</span>
+        </p>
+        <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto">
+            Bridge the gap between the metaverse and real-world exploration. 
+            Founded January 8th, 2022.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <a href="{{ url_for('explore') }}" 
+               class="neon-border bg-cyan-600 hover:bg-cyan-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105 pulse-glow">
+                🌍 Start Exploring
+            </a>
+            <a href="{{ url_for('connect_wallet') }}" 
+               class="bg-transparent border-2 border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105">
+                🔗 Connect Wallet
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-20 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="stats-card text-center p-8">
+                <div class="text-4xl font-bold text-cyan-400 mb-2">10,000</div>
+                <div class="text-gray-400">Total NFTs</div>
+            </div>
+            <div class="stats-card text-center p-8">
+                <div class="text-4xl font-bold text-purple-400 mb-2">195</div>
+                <div class="text-gray-400">Countries</div>
+            </div>
+            <div class="stats-card text-center p-8">
+                <div class="text-4xl font-bold text-pink-400 mb-2">1,247</div>
+                <div class="text-gray-400">Explorers</div>
+            </div>
+            <div class="stats-card text-center p-8">
+                <div class="text-4xl font-bold text-yellow-400 mb-2">8,432</div>
+                <div class="text-gray-400">Locations</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+            <span class="gradient-text">Why ExploreDAO?</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="text-center card-hover">
+                <div class="feature-icon">🌍</div>
+                <h3 class="text-2xl font-bold text-white mb-4">Real-World Discovery</h3>
+                <p class="text-gray-400 leading-relaxed">
+                    Step away from the screen and explore the physical world. 
+                    Every location holds the potential for a unique NFT.
+                </p>
+            </div>
+            
+            <div class="text-center card-hover">
+                <div class="feature-icon">🎨</div>
+                <h3 class="text-2xl font-bold text-white mb-4">Unique NFTs</h3>
+                <p class="text-gray-400 leading-relaxed">
+                    Each NFT is tied to a specific location with dynamic rarity 
+                    based on coordinates and discovery patterns.
+                </p>
+            </div>
+            
+            <div class="text-center card-hover">
+                <div class="feature-icon">🚀</div>
+                <h3 class="text-2xl font-bold text-white mb-4">Metaverse Bridge</h3>
+                <p class="text-gray-400 leading-relaxed">
+                    Use your real-world discoveries in the metaverse. 
+                    Bridge the gap between physical and digital experiences.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-20 bg-gray-900">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+            <span class="gradient-text">How It Works</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">
+                    1
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">Explore</h3>
+                <p class="text-gray-400">Visit new locations in the real world</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">
+                    2
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">Discover</h3>
+                <p class="text-gray-400">Use the app to discover unique spots</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 bg-pink-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">
+                    3
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">Collect</h3>
+                <p class="text-gray-400">Mint location-based NFTs</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold text-white">
+                    4
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">Use</h3>
+                <p class="text-gray-400">Utilize NFTs in the metaverse</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-cyan-900 to-purple-900">
+    <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+            Ready to Start Your Journey?
+        </h2>
+        <p class="text-xl text-gray-300 mb-8">
+            Join thousands of explorers discovering the world one location at a time.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ url_for('explore') }}" 
+               class="neon-border bg-white text-gray-900 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105">
+                🌍 Start Exploring Now
+            </a>
+            <a href="{{ url_for('collection') }}" 
+               class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 hover:scale-105">
+                🎨 View Collection
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Community Section -->
+<section class="py-20 bg-gray-800">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="text-4xl md:text-5xl font-bold mb-16">
+            <span class="gradient-text">Join the Community</span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <div class="stats-card p-8">
+                <div class="text-6xl mb-4">🐦</div>
+                <h3 class="text-2xl font-bold text-white mb-2">Twitter</h3>
+                <p class="text-gray-400 mb-4">Follow for updates and community highlights</p>
+                <a href="#" class="text-cyan-400 hover:text-cyan-300 transition-colors">@ExploreDAO</a>
+            </div>
+            
+            <div class="stats-card p-8">
+                <div class="text-6xl mb-4">💬</div>
+                <h3 class="text-2xl font-bold text-white mb-2">Discord</h3>
+                <p class="text-gray-400 mb-4">Join discussions and meet fellow explorers</p>
+                <a href="#" class="text-purple-400 hover:text-purple-300 transition-colors">Join Server</a>
+            </div>
+            
+            <div class="stats-card p-8">
+                <div class="text-6xl mb-4">📚</div>
+                <h3 class="text-2xl font-bold text-white mb-2">GitHub</h3>
+                <p class="text-gray-400 mb-4">Contribute to the open-source project</p>
+                <a href="#" class="text-pink-400 hover:text-pink-300 transition-colors">View Code</a>
+            </div>
+        </div>
+        
+        <p class="text-gray-400 text-lg">
+            Founded January 8th, 2022 • Building the future of exploration
+        </p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Add smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+    
+    // Add intersection observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all cards for animation
+    document.querySelectorAll('.card-hover').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'all 0.6s ease';
+        observer.observe(card);
+    });
+</script>
+{% endblock %}

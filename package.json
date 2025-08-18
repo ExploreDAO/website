@@ -1,0 +1,32 @@
+{
+  "name": "exploredao-website",
+  "version": "1.0.0",
+  "description": "ExploreDAO Website - Location-based NFT collection platform",
+  "main": "app.py",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/styles.css --watch",
+    "build:css:prod": "tailwindcss -i ./src/input.css -o ./public/styles.css --minify",
+    "dev": "python app.py",
+    "deploy": "npm run build:css:prod && firebase deploy"
+  },
+  "keywords": [
+    "exploredao",
+    "nft",
+    "location",
+    "exploration",
+    "blockchain"
+  ],
+  "author": "ExploreDAO Team",
+  "license": "MIT",
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.3.0"
+  },
+  "dependencies": {
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "firebase": "^9.0.0"
+  }
+}
