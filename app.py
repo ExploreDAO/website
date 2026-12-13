@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, redirect, request
+from flask import Flask, abort, jsonify, request
 
 app = Flask(__name__, static_folder="public", static_url_path="")
 app.config["MAX_CONTENT_LENGTH"] = 4096
@@ -14,12 +14,6 @@ VENUES = json.loads((Path(app.static_folder) / "venues.json").read_text(encoding
 @app.get("/")
 def index():
     return app.send_static_file("index.html")
-
-
-@app.get("/explore")
-@app.get("/collection")
-def explore():
-    return redirect("/#stops" if request.path == "/explore" else "/#passport")
 
 
 @app.get("/api/health")
@@ -41,12 +35,8 @@ def collectibles():
 
 
 def metadata(venue):
-    return {
-        "name": venue["collectible"],
-        "description": venue["description"],
-        "image": f"/art/{venue['id']}.svg",
-        "attributes": [{"trait_type": "Venue", "value": venue["name"]}],
-    }
+    path = Path(app.static_folder, "metadata", venue["id"] + ".json")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.get("/api/nfts/<venue_id>")

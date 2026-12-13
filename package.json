@@ -9,6 +9,11 @@
     "test": "node --test tests/*.test.js",
     "test:browser": "playwright test"
   },
-  "engines": { "node": ">=22" },
-  "devDependencies": { "@playwright/test": "1.66.0" }
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
+  }
 }
