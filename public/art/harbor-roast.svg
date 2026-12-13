@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" role="img" aria-label="First Pour. Coffee on the waterfront at sunrise">
+ <defs>
+  <pattern id="sea" width="36" height="14" patternUnits="userSpaceOnUse"><path d="M-2 5Q9 13 18 6T38 7" fill="none" stroke="#ffc2a2" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="400" height="285" fill="#ffad85"/>
+ <circle cx="200" cy="125" r="96" fill="#ffe9ad"/>
+ <path fill="#ef5031" d="M0 75L33 84L80 123L131 135L181 158H0M400 67L345 84L305 116L272 127L211 158H400"/>
+ <path fill="#88263b" d="M0 108L50 121L88 151H0M400 104L366 109L308 154H400"/>
+ <path fill="#ec4c32" d="M0 147H400V285H0z"/>
+ <path fill="url(#sea)" d="M0 147H400V285H0z"/>
+ <path d="M0 238L400 208V285H0Z" fill="#542039"/>
+ <ellipse cx="199" cy="222" rx="121" ry="18" fill="#ffab80"/>
+ <ellipse cx="199" cy="218" rx="102" ry="12" fill="#9d2830"/>
+ <path d="M266 149C338 111 322 203 265 191" stroke="#fff0bf" stroke-width="16" fill="none"/>
+ <path d="M118 131Q120 217 182 221H212Q271 215 275 131" fill="#fff0bf"/>
+ <path d="M133 147Q144 203 185 217Q136 211 123 144" fill="#ff9472"/>
+ <ellipse cx="196.5" cy="131" rx="78.5" ry="18" fill="#fff0bf"/>
+ <ellipse cx="196.5" cy="133" rx="69" ry="12" fill="#542039"/>
+ <path d="M188 119C210 95 148 92 192 48C176 83 229 93 188 119M207 118Q222 106 212 90Q238 106 207 118" fill="#ed5031"/>
+ <path d="M67 56q14 -6 22 7q6 -15 25 -13M295 63q13 -7 21 4q7 -13 21 -9" fill="none" stroke="#542039" stroke-width="4"/>
+ <text x="200" y="265" fill="#fff0bf" text-anchor="middle" font-family="monospace" font-weight="bold" letter-spacing="5" font-size="14">FIRST POUR</text>
+</svg>
