@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" role="img" aria-label="Off the Wheel. Terracotta pottery in a sunlit studio">
+ <defs>
+  <pattern id="tiles" width="64" height="40" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)"><path fill="#2b6153" d="M0 0H32V20H0ZM32 20H64V40H32Z"/></pattern>
+  <path id="star" d="M0 -17Q2 -2 14 0Q2 2 0 17Q-2 2 -14 0Q-2 -2 0 -17"/>
+ </defs>
+ <rect width="400" height="285" fill="#73b49d"/>
+ <path d="M61 210V144A139 135 0 0 1 339 144V210Z" fill="#ffeaac"/>
+ <path d="M0 184H400V285H0Z" fill="#abd4a0"/>
+ <path d="M0 184H400V285H0Z" fill="url(#tiles)"/>
+ <path d="M92 184Q89 112 57 68Q97 79 104 146Q103 70 138 52Q136 99 108 147Q124 103 157 107Q136 130 107 178" fill="#195144"/>
+ <path d="M78 126H124V145Q154 170 121 204H82Q48 170 78 145Z" fill="#164a42"/>
+ <path fill="#c5d79b" d="M78 134H124V140H78Z"/>
+ <ellipse cx="236" cy="224" rx="129" ry="14" fill="#183f38"/>
+ <path d="M231 97C335 47 307 150 262 156" stroke="#a63d29" stroke-width="18" fill="none"/>
+ <path d="M173 63H249Q226 116 260 133Q314 168 246 221H170Q110 164 162 132Q191 112 173 63Z" fill="#ef6735"/>
+ <ellipse cx="211" cy="63" rx="40" ry="7" fill="#872d25"/>
+ <path d="M178 79L244 79M178 89H242" stroke="#ffe2a2" stroke-width="4"/>
+ <path d="M162 132Q195 111 175 68Q206 115 178 137Q138 169 189 221H170Q110 164 162 132Z" fill="#b23423"/>
+ <path d="M134 165Q213 183 286 165Q282 179 277 187Q207 206 143 186Z" fill="#ffde95"/>
+ <path d="M240 162Q320 176 376 153Q362 214 318 221H293Q248 208 240 162" fill="#ffab59"/>
+ <ellipse cx="308" cy="157" rx="69" ry="13" transform="rotate(-4 308 157)" fill="#a33526"/>
+ <use href="#star" x="290" y="53" fill="#eb6226"/><use href="#star" x="40" y="110" fill="#ffeaac"/>
+ <path d="M0 242H400V285H0Z" fill="#183f38"/>
+ <text x="200" y="269" fill="#fff0bf" text-anchor="middle" font-family="monospace" font-weight="bold" letter-spacing="5" font-size="14">OFF THE WHEEL</text>
+</svg>

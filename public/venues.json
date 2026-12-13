@@ -1,0 +1,32 @@
+[
+  {
+    "id": "harbor-roast",
+    "name": "Harbor Roast",
+    "activity": "Taste two coffees side by side",
+    "description": "Taste two roasts side by side. Tell the barista which cup tastes sweeter before they reveal the beans.",
+    "collectible": "First Pour",
+    "method": "NFC",
+    "instructions": "Tap the NFC tag at the tasting counter.",
+    "latitude": 47.6098, "longitude": -122.3426
+  },
+  {
+    "id": "clay-room",
+    "name": "Clay Room",
+    "activity": "Throw your first bowl",
+    "description": "Sit down at the wheel. Center a lump of clay, open it with your thumbs and pull up the sides of your first bowl.",
+    "collectible": "Off the Wheel",
+    "method": "BLE",
+    "instructions": "Press the station button at the studio and read its Bluetooth signal.",
+    "latitude": 47.6141, "longitude": -122.3381
+  },
+  {
+    "id": "night-garden",
+    "name": "Night Garden",
+    "activity": "Walk the gardens after dark",
+    "description": "Join the dusk walk. Follow the scent of the evening flowers to the last stop and see what opens after sunset.",
+    "collectible": "After Bloom",
+    "method": "BLE",
+    "instructions": "Read the Bluetooth station at the end of the walk after shining a flashlight on its sensor.",
+    "latitude": 47.6254, "longitude": -122.3502
+  }
+]
