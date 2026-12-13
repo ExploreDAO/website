@@ -10,8 +10,9 @@ test('each station gives a different preview once', () => {
   let saved = new Set();
   for (const venue of venues) {
     const station = checkIn(venues, venue.id, 'explore:v1:' + venue.id);
-    saved = issuePreview(venues, station, venue.id, saved);
-    assert.throws(() => issuePreview(venues, station, venue.id, saved), /Already collected/);
+    const consent = {venue: venue.id, collectible: venue.collectible};
+    saved = issuePreview(venues, station, venue.id, saved, consent);
+    assert.throws(() => issuePreview(venues, station, venue.id, saved, consent), /Already collected/);
   }
   assert.equal(saved.size, 3);
   assert.equal(new Set(venues.map(v => v.collectible)).size, saved.size);
@@ -22,7 +23,7 @@ test('a check-in must match the selected stop, version and issuer', () => {
     assert.throws(() => checkIn(venues, coffee.id, bad));
   }
   assert.throws(() => checkIn(venues, 'unknown', 'explore:v1:unknown'));
-  assert.throws(() => issuePreview(venues, coffee, clay.id, new Set()), /Wrong business/);
+  assert.throws(() => issuePreview(venues, coffee, clay.id, new Set(), {venue: clay.id, collectible: coffee.collectible}), /Wrong business/);
 });
 
 test('restore tolerates corrupt, repeated or stale entries', () => {
@@ -36,4 +37,23 @@ test('catalog rejects ambiguous or unsafe venue IDs and methods', () => {
   }
   assert.throws(() => validateCatalog([coffee, coffee]));
   assert.throws(() => validateCatalog([{...coffee, method:'SMS'}]));
+});
+
+test('declining or switching the venue or artwork prevents issuance', () => {
+  for (const consent of [undefined, {venue: clay.id, collectible: coffee.collectible},
+    {venue: coffee.id, collectible: clay.collectible}]) {
+    assert.throws(() => issuePreview(venues, coffee, coffee.id, new Set(), consent), /consent required/);
+  }
+});
+
+test('metadata points back to the same print and visit as the catalog', () => {
+  for (const v of venues) {
+    const metadata = JSON.parse(readFileSync('public/metadata/' + v.id + '.json'));
+    assert.equal(metadata.name, v.collectible);
+    assert.equal(metadata.description, v.description);
+    assert.equal(metadata.image, 'https://exploredao.github.io/website/art/' + v.id + '.svg');
+    assert.equal(metadata.external_url, 'https://exploredao.github.io/website/#' + v.id);
+    assert.equal(metadata.attributes[0].value, v.name);
+    assert.equal(metadata.attributes[1].value, v.activity);
+  }
 });

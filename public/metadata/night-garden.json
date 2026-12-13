@@ -1,0 +1,16 @@
+{
+  "name": "After Bloom",
+  "description": "Join the dusk walk. Follow the scent of the evening flowers to the last stop and see what opens after sunset.",
+  "image": "https://exploredao.github.io/website/art/night-garden.svg",
+  "external_url": "https://exploredao.github.io/website/#night-garden",
+  "attributes": [
+    {
+      "trait_type": "Venue",
+      "value": "Night Garden"
+    },
+    {
+      "trait_type": "Experience",
+      "value": "Walk the gardens after dark"
+    }
+  ]
+}

@@ -13,34 +13,60 @@ nav { gap:32px; font-size:15px; font-weight:500 }
 #open-passport,.primary { background:var(--ink); color:white; padding:10px 18px; border-radius:25px; gap:12px }
 #open-passport:hover,.primary:hover { background:var(--purple) }
 #count { color:var(--ink); background:#e5daff; font-size:14px; border-radius:20px; min-width:23px; line-height:23px }
-.intro { padding:65px 0 45px; align-items:end }
+.intro { padding:65px 0 48px; align-items:end }
 .intro>p { width:36%; margin:0 0 3px; color:#4b4650; font-size:clamp(16px,1.35vw,19px) }
 .label { font:600 12px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:1.2px; color:var(--purple); margin:0 }
 .dot { display:inline-block; width:8px; height:8px; background:currentColor; border-radius:50%; margin-right:5px }
-h1,h2 { font:normal clamp(52px,7.35vw,103px)/1.05 Georgia,serif; letter-spacing:-.065em; margin:16px 0 0 }
+h1,h2 { font:normal clamp(52px,7.35vw,103px)/1.05 Georgia,serif; letter-spacing:-.055em; margin:16px 0 0 }
 em { color:var(--purple) }
-#stops,ol { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.2vw,35px) }
+#stops { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.2vw,35px) }
 .card { text-align:left; display:flex; flex-direction:column; align-items:stretch; min-width:0 }
 .print { display:block; width:100%; border:9px solid #fffefa; box-shadow:0 2px 4px #2814241a,0 7px 18px #2814240a; outline:1px solid #30281e16 }
 .caption { padding:22px 2px 0; display:flex; flex-direction:column; align-items:flex-start; flex-grow:1 }
-.caption strong { font-size:clamp(20px,1.85vw,28px); line-height:1.2; letter-spacing:-.045em; margin:7px 0 20px }
-.link, .secondary, nav a:hover,footer a:hover { text-decoration:underline; text-underline-offset:5px }
-.link { margin-top:auto; font-size:16px }
-.card:hover .link { color:var(--purple) }
-.card:hover .print { outline:2px solid var(--purple) }
-#businesses { padding:45px 0 36px; border-block:1px solid var(--line); margin-top:64px }
-h2 { font-size:clamp(35px,4vw,53px); margin:0; letter-spacing:-.045em }
-ol { padding:0; list-style:none; margin:32px 0 }
-li strong { display:block; margin-bottom:6px }
-#businesses p,footer { font-size:14px; color:#625a65 }
+.caption strong { font-size:clamp(20px,1.85vw,28px); line-height:1.2; letter-spacing:-.045em; margin:7px 0 16px }
+.frame { position:relative; display:block }
+.stamp { position:absolute; right:19px; top:19px; background:var(--purple); color:white; border:3px solid white; border-radius:50%; width:42px; line-height:36px; font-size:23px; text-align:center }
+.secondary, nav a:hover,footer a:hover { text-decoration:underline; text-underline-offset:5px }
+.link { margin-top:auto; font-size:15px; font-weight:500; border-bottom:1px solid currentColor; padding-bottom:2px }
+.card:is(:hover,:focus-visible) .link { color:var(--purple) }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .frame { transition:transform .2s ease-out }
+  .card:is(:hover,:focus-visible) .frame { transform:translateY(-6px) rotate(-1.7deg) }
+  .card:nth-child(even):is(:hover,:focus-visible) .frame { transform:translateY(-6px) rotate(1.7deg) }
+}
+#businesses { display:grid; grid-template-columns:1fr 1.05fr; gap:9%; padding:clamp(30px,5vw,74px); margin-top:78px; background:#eee8fa; border-radius:4px }
+h2 { font-size:clamp(35px,4.2vw,59px); margin:18px 0; letter-spacing:-.045em }
+#businesses em { display:block }
+#businesses div>p:last-child { max-width:36ch; margin-bottom:0 }
+ol { padding:0; margin:0; list-style:none; counter-reset:steps }
+li { position:relative; padding-left:48px; counter-increment:steps; font-size:16px }
+li+li { border-top:1px solid #cebfdf; margin-top:20px; padding-top:20px }
+li::before { content:counter(steps,decimal-leading-zero); position:absolute; left:0; font:600 15px/1.7 ui-monospace,monospace; color:var(--purple) }
+li strong { display:block; font-size:19px; letter-spacing:-.035em; margin-bottom:2px }
+aside,footer { font-size:14px; color:#514857 }
+aside { padding:28px 0; border-bottom:1px solid var(--line) }
 footer { flex-wrap:wrap; padding:30px 0 }
-footer span { margin-right:auto }
+footer .brand { margin-right:auto; font-size:19px; color:var(--ink) }
+body:has(dialog[open]) { overflow:hidden }
 dialog { border:none; color:inherit; width:min(92%,450px); background:var(--paper); padding:40px 30px 28px; border-radius:16px }
-dialog::backdrop { background:#151126ad }
+dialog::backdrop { background:#151126ad; backdrop-filter:blur(5px) }
+dialog .label { padding-right:26px }
+#content>.print { max-height:30vh; height:auto; width:auto; max-width:100%; margin:16px auto }
+.note { font-size:15px; color:#514857; border-left:3px solid var(--purple); padding-left:12px }
 .close { position:absolute; right:9px; top:6px; width:44px; height:44px; font-size:30px }
 dialog h2 { font-size:37px; margin:12px 0 22px; outline:none }
 dialog button:not(.close,.entry) { display:block; width:100%; padding:12px }
-dialog .entry { display:flex; gap:14px; align-items:center; font-size:15px; text-align:left; border-bottom:1px solid var(--line) }
+.progress { display:flex; gap:7px; margin-bottom:12px }
+.progress span { flex:1; height:5px; background:#e1d9d2; border-radius:5px }
+.progress .filled { background:var(--purple) }
+.ticket { background:white; margin:18px auto 28px; max-width:335px; box-shadow:0 10px 26px #24154218; transform:rotate(-2deg) }
+.ticket .print { outline:0; box-shadow:none; border-color:white }
+.stub { font:600 12px/1.4 ui-monospace,monospace; text-transform:uppercase; display:flex; justify-content:space-between; gap:8px; padding:17px 16px; color:var(--purple); border-top:2px dashed #ddd4cc }
+@media(prefers-reduced-motion:no-preference) {
+  .ticket { animation:arrive .25s ease-out }
+  @keyframes arrive { from { transform:translateY(10px) rotate(1deg); opacity:.35 } }
+}
+dialog .entry { display:flex; width:100%; padding:12px 0; gap:14px; align-items:center; font-size:15px; text-align:left; border-bottom:1px solid var(--line) }
 .entry:hover { color:var(--purple) }
 .entry .print { width:22%; border-width:3px }
 code { overflow-wrap:anywhere; font-size:14px; color:var(--purple) }
@@ -48,9 +74,10 @@ code { overflow-wrap:anywhere; font-size:14px; color:var(--purple) }
  .intro { align-items:start; flex-direction:column; gap:12px; padding:40px 0 28px }
  .intro>p { width:min(100%,610px) }
  .print { border-width:6px }
+ #businesses { grid-template-columns:1fr; gap:34px }
 }
 @media(max-width:700px) {
- #stops,ol { grid-template-columns:1fr; gap:30px }
+ #stops { grid-template-columns:1fr; gap:30px }
  nav a { display:none }
  .brand { font-size:20px; gap:2px }
  .brand img { width:29px }
@@ -61,3 +88,4 @@ code { overflow-wrap:anywhere; font-size:14px; color:var(--purple) }
  .caption strong { font-size:24px; margin-bottom:11px }
  footer { flex-direction:column; align-items:start; gap:12px }
 }
+@media(max-width:360px) { header { gap:4px } .brand { font-size:18px } #open-passport { font-size:13px; gap:3px } }

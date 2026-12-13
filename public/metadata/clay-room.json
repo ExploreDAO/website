@@ -1,0 +1,16 @@
+{
+  "name": "Off the Wheel",
+  "description": "Sit down at the wheel. Center a lump of clay, open it with your thumbs and pull up the sides of your first bowl.",
+  "image": "https://exploredao.github.io/website/art/clay-room.svg",
+  "external_url": "https://exploredao.github.io/website/#clay-room",
+  "attributes": [
+    {
+      "trait_type": "Venue",
+      "value": "Clay Room"
+    },
+    {
+      "trait_type": "Experience",
+      "value": "Throw your first bowl"
+    }
+  ]
+}

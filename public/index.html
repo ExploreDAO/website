@@ -2,43 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f0">
   <meta name="description" content="Try a tasting, a pottery class or a night walk. See how local businesses could issue NFTs for real visits with ExploreDAO.">
-  <title>ExploreDAO · A day out</title>
+  <meta property="og:title" content="ExploreDAO · Make a day of it.">
+  <meta property="og:description" content="Three local experiences. Three collectible prints. Try the free interactive passport.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/ExploreDAO/website/main/preview.png">
+  <meta property="og:type" content="website">
+  <title>ExploreDAO · Make a day of it.</title>
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header>
+  <header id="home">
     <a class="brand" href="#home"><img src="favicon.svg" width="38" height="38" alt="">ExploreDAO</a>
-    <nav><a href="#businesses">For businesses</a><button id="open-passport">My passport <span id="count">0</span></button></nav>
+    <nav>
+      <a href="#businesses">For businesses</a>
+      <button id="open-passport" aria-haspopup="dialog">My passport <span id="count">0</span></button>
+    </nav>
   </header>
-  <main id="home">
+  <main>
     <section class="intro">
       <div>
         <p class="label"><span class="dot"></span> ExploreDAO &nbsp;/&nbsp; Interactive demo</p>
         <h1>Make a day <em>of it.</em></h1>
       </div>
-      <p>Try something new at a local business. After your visit, the host can issue a unique NFT for your digital passport. See how it works at three fictional stops.</p>
+      <p>Try something new at a local business. Your host can issue a collectible NFT to remember the visit.</p>
     </section>
     <section aria-label="Choose a stop" id="stops"></section>
     <p id="feedback" role="status"></p>
     <noscript>Enable JavaScript to try a visit and save a collectible preview.</noscript>
     <section id="businesses">
-      <h2>How a business hosts a stop</h2>
+      <div>
+        <p class="label">For businesses</p>
+        <h2>Your place could be <em>their next stop.</em></h2>
+        <p>Give someone a reason to walk through your door for the first time. Send them home with art that only your business can issue for that visit.</p>
+      </div>
       <ol>
-        <li><strong>Pick a first.</strong>Invite people to try a new roast or get their hands in clay. Design a collectible for that experience.</li>
-        <li><strong>Set up a station.</strong>Place an NFC tag at the counter or use a Bluetooth Low Energy board. A sensor can wake the station.</li>
-        <li><strong>Confirm the visit.</strong>Staff check that the visitor took part. The business can then issue its NFT to the visitor’s wallet.</li>
+        <li><strong>Offer a first experience</strong>Open up your studio for a beginner class, or let visitors taste the new roast before it hits the menu.</li>
+        <li><strong>Make the stop easy to find</strong>Place a near-field communication (NFC) tag at the counter, or use a Bluetooth Low Energy (BLE) station with a button or sensor.</li>
+        <li><strong>Ask first, then issue</strong>Visitors decide whether to collect. Staff confirm participation separately before issuing the NFT to the visitor’s wallet.</li>
       </ol>
-      <p>This demo saves previews in your browser. It simulates the station and host, with no wallet, tracking or blockchain transaction.</p>
     </section>
+    <aside>The three businesses are fictional. This demo stores previews in your browser and simulates both sides of a visit. No wallet or payment is needed.</aside>
   </main>
   <footer>
-    <span>ExploreDAO · Founded in 2022</span>
-    <a href="https://mirror.xyz/onmeta.eth/-YTdK7sAwWyc2JVzxr0RVRhPpdhpcDBsYJgPqboYCr8">Original essay ↗</a>
-    <a href="https://github.com/ExploreDAO/ios">iOS &amp; Arduino ↗</a>
+    <a class="brand" href="https://github.com/ExploreDAO"><img src="favicon.svg" width="29" height="29" alt="">ExploreDAO</a>
+    <a href="https://github.com/ExploreDAO/website">Website ↗</a>
+    <a href="https://github.com/ExploreDAO/ios">iPhone app ↗</a>
+    <a href="https://github.com/ExploreDAO/firmware">Firmware ↗</a>
     <a href="https://github.com/ExploreDAO/contract">Smart contract ↗</a>
   </footer>
   <dialog aria-labelledby="title">

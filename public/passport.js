@@ -27,7 +27,10 @@ export function checkIn(venues, selected, payload) {
   return venue;
 }
 
-export function issuePreview(venues, checkedIn, issuer, collected) {
+export function issuePreview(venues, checkedIn, issuer, collected, consent) {
+  if (!consent || consent.venue !== issuer || consent.collectible !== checkedIn?.collectible) {
+    throw Error('Visitor consent required for this collectible');
+  }
   if (!venues.includes(checkedIn) || issuer !== checkedIn.id) throw Error('Wrong business');
   if (collected.has(issuer)) throw Error('Already collected');
   return new Set([...collected, issuer]);

@@ -17,7 +17,8 @@ class DiscoveryTests(unittest.TestCase):
         for venue in VENUES:
             item = self.api.get("/api/nfts/" + venue["id"]).json
             self.assertEqual(item["name"], venue["collectible"])
-            with self.api.get(item["image"]) as art:
+            self.assertTrue(item["image"].startswith("https://exploredao.github.io/website/art/"))
+            with self.api.get(item["image"].removeprefix("https://exploredao.github.io/website")) as art:
                 self.assertEqual(art.mimetype, "image/svg+xml")
 
     def test_distance_order_and_radius(self):

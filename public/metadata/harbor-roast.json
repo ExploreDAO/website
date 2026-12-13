@@ -1,0 +1,16 @@
+{
+  "name": "First Pour",
+  "description": "Taste two roasts side by side. Tell the barista which cup tastes sweeter before they reveal the beans.",
+  "image": "https://exploredao.github.io/website/art/harbor-roast.svg",
+  "external_url": "https://exploredao.github.io/website/#harbor-roast",
+  "attributes": [
+    {
+      "trait_type": "Venue",
+      "value": "Harbor Roast"
+    },
+    {
+      "trait_type": "Experience",
+      "value": "Taste two coffees side by side"
+    }
+  ]
+}
